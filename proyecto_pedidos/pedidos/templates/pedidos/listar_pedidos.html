@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Pedidos</title>
+</head>
+
+<body>
+    {% extends "pedidos/base.html" %}
+
+    {% block contenido %}
+    <h2 class="mb-3">Listado de Pedidos</h2>
+
+    <a href="/pedidos/crear/" class="btn btn-primary mb-3"> Crear Pedido</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for pedido in page %}
+            <tr>
+                <td>{{ pedido.id }}</td>
+                <td>{{ pedido.cliente }}</td>
+                <td>{{ pedido.fecha_pedido }}</td>
+                <td>{{ pedido.producto }}</td>
+                <td>{{ pedido.cantidad }}</td>
+                <td>{{ pedido.estado }}</td>
+
+                <td>
+                    <a href="/pedidos/{{ pedido.id }}/" class="btn btn-sm btn-info">Ver</a>
+
+                    <a href="/pedidos/editar/{{ pedido.id }}/" class="btn btn-sm btn-warning">Editar</a>
+
+                    <a href="/pedidos/eliminar/{{ pedido.id }}/" class="btn btn-sm btn-danger">Eliminar</a>
+
+                    <a href="/pedidos/reportPdf/{{ pedido.id }}" class="btn btn-dark">
+                        Reporte PDF
+                    </a>
+
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-center">
+        <ul class="pagination">
+            {% if page.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page.previous_page_number }}">&laquo;</a>
+            </li>
+            {% endif %} {% for i in page.paginator.page_range %}
+            <li class="page-item {% if page.number == i %} active {% endif %}">
+                <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+            </li>
+            {% endfor %} {% if page.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page.next_page_number }}">&raquo;</a>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+    <div class="text-center">
+        {{ page.number }} de {{ page.paginator.num_pages }}
+    </div>
+
+    {% endblock %}
+</body>
+
+</html>

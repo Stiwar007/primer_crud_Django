@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del pedido</title>
+</head>
+
+<body>
+    {% extends "pedidos/base.html" %}
+
+    {% block contenido %}
+    <h2 class="mb-3">Detalle del Pedido</h2>
+
+    <div class="card p-4 shadow">
+
+        <p><strong>ID:</strong> {{ pedido.id }}</p>
+        <p><strong>Cliente:</strong> {{ pedido.cliente }}</p>
+        <p><strong>Fecha:</strong> {{ pedido.fecha_pedido }}</p>
+        <p><strong>Producto:</strong> {{ pedido.producto }}</p>
+        <p><strong>Cantidad:</strong> {{ pedido.cantidad }}</p>
+        <p><strong>Estado:</strong> {{ pedido.estado }}</p>
+
+        <a href="/pedidos/" class="btn btn-secondary mt-3">Volver</a>
+    </div>
+
+    {% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Pedido</title>
+</head>
+
+<body>
+    {% extends "pedidos/base.html" %}
+
+    {% block contenido %}
+
+    <h2 class="mb-3">Crear Pedido</h2>
+
+    <form method="POST" class="card p-4 shadow">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn btn-success mt-3">Guardar</button>
+        <a href="/pedidos/" class="btn btn-secondary mt-3">Volver</a>
+    </form>
+
+    {% endblock %}
+</body>
+
+</html>
